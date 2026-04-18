@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таро: Предсказания на день</title>
+    <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Главный экран -->
+        <div id="screen-home" class="screen active">
+            <div class="header">
+                <h1>🔮 Таро</h1>
+                <p class="subtitle">Предсказания на день</p>
+            </div>
+            
+            <div class="card-preview">
+                <div class="card-back"></div>
+            </div>
+            
+            <div class="date-display">
+                <span id="current-date"></span>
+            </div>
+            
+            <button id="btn-draw" class="btn-primary">
+                ✨ Получить предсказание
+            </button>
+            
+            <div class="nav-buttons">
+                <button id="btn-history" class="btn-secondary">
+                    📜 История
+                </button>
+                <button id="btn-about" class="btn-secondary">
+                    ℹ️ О Таро
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран предсказания -->
+        <div id="screen-reading" class="screen">
+            <div class="card-reveal">
+                <div id="card-image" class="card-front"></div>
+            </div>
+            
+            <div class="reading-content">
+                <h2 id="card-name"></h2>
+                <p class="card-number" id="card-number"></p>
+                
+                <div class="reading-section">
+                    <h3>🌟 Значение</h3>
+                    <p id="card-meaning"></p>
+                </div>
+                
+                <div class="reading-section">
+                    <h3>💡 Совет дня</h3>
+                    <p id="card-advice"></p>
+                </div>
+                
+                <div class="reading-section">
+                    <h3>❤️ Любовь</h3>
+                    <p id="card-love"></p>
+                </div>
+                
+                <div class="reading-section">
+                    <h3>💼 Работа</h3>
+                    <p id="card-work"></p>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="btn-share" class="btn-primary">
+                    📤 Поделиться
+                </button>
+                <button id="btn-save" class="btn-secondary">
+                    💾 Сохранить
+                </button>
+                <button id="btn-back-home" class="btn-text">
+                    ← На главную
+                </button>
+            </div>
+        </div>
+
+        <!-- Экран истории -->
+        <div id="screen-history" class="screen">
+            <div class="header">
+                <h1>📜 История</h1>
+                <button id="btn-back-history" class="btn-close">✕</button>
+            </div>
+            
+            <div id="history-list" class="history-list">
+                <!-- История загружается динамически -->
+            </div>
+            
+            <button id="btn-clear-history" class="btn-danger">
+                🗑️ Очистить историю
+            </button>
+        </div>
+
+        <!-- Экран «О Таро» -->
+        <div id="screen-about" class="screen">
+            <div class="header">
+                <h1>ℹ️ О Таро</h1>
+                <button id="btn-back-about" class="btn-close">✕</button>
+            </div>
+            
+            <div class="about-content">
+                <p>Таро — это система символов, которая помогает заглянуть вглубь себя и получить совет от подсознания.</p>
+                
+                <h3>Как это работает?</h3>
+                <p>Карты Таро не предсказывают будущее в прямом смысле. Они отражают текущие энергии и тенденции, помогая вам сделать осознанный выбор.</p>
+                
+                <h3>22 Старших Аркана</h3>
+                <p>В этом приложении используются 22 карты Старших Арканов — основные архетипы человеческого пути от Шута (0) до Мира (21).</p>
+                
+                <h3>Как пользоваться?</h3>
+                <p>1. Откройте приложение утром<br>
+                   2. Сформулируйте вопрос или настройтесь на день<br>
+                   3. Нажмите «Получить предсказание»<br>
+                   4. Прочитайте толкование и совет<br>
+                   5. Используйте как ориентир на день</p>
+                
+                <div class="disclaimer">
+                    <p>⚠️ Приложение носит развлекательный характер. Не заменяет профессиональную психологическую помощь.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уведомление -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="cards.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
